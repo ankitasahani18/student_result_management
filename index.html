@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResultMaster Pro | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">ResultMaster Pro</div>
+            <div class="nav-links">
+                <button id="themeToggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+                <span id="currentDate"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <!-- Statistics Section -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg. Percentage</h3>
+                <p id="avgPercentage">0%</p>
+            </div>
+            <div class="stat-card">
+                <h3>Passed Students</h3>
+                <p id="totalPassed">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Highest %</h3>
+                <p id="highestScore">0%</p>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-container">
+            <div class="chart-card">
+                <h3>Grade Distribution</h3>
+                <canvas id="gradeChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Subject Averages (%)</h3>
+                <canvas id="subjectChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="input-section">
+            <div class="card">
+                <h2>Manage Student Results</h2>
+                <form id="result-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" required placeholder="Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="rollNumber">Roll Number</label>
+                            <input type="text" id="rollNumber" required placeholder="Unique ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="physics">Physics</label>
+                            <input type="number" id="physics" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="chemistry">Chemistry</label>
+                            <input type="number" id="chemistry" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="maths">Maths</label>
+                            <input type="number" id="maths" min="0" max="100" required>
+                        </div>
+                    </div>
+                    <div class="button-row">
+                        <button type="submit" id="addBtn" class="btn btn-primary">Add Result</button>
+                        <button type="button" id="updateBtn" class="btn btn-secondary" disabled>Update Result</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Filtering & Table Section -->
+        <section class="display-section">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" id="searchBar" placeholder="Name or Roll No...">
+                </div>
+                <div class="filter-group">
+                    <label>Grade</label>
+                    <select id="filterGrade">
+                        <option value="all">All Grades</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                        <option value="D">Grade D</option>
+                        <option value="F">Grade F</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="filterStatus">
+                        <option value="all">All Status</option>
+                        <option value="PASS">Pass</option>
+                        <option value="FAIL">Fail</option>
+                    </select>
+                </div>
+                <div class="header-actions">
+                    <button id="exportCSV" class="btn btn-export">📥 Export CSV</button>
+                    <button id="printReport" class="btn btn-print">🖨️ Print</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="handleSort('name')">Name <span id="sort-icon-name">↕</span></th>
+                            <th>Roll No.</th>
+                            <th>Physics</th>
+                            <th>Chemistry</th>
+                            <th>Maths</th>
+                            <th>Total</th>
+                            <th class="sortable" onclick="handleSort('percentage')">% <span id="sort-icon-percentage">↕</span></th>
+                            <th class="sortable" onclick="handleSort('grade')">Grade <span id="sort-icon-grade">↕</span></th>
+                            <th>Status</th>
+                            <th class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
